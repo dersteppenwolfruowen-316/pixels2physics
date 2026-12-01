@@ -1,0 +1,304 @@
+{
+  "pred": "runs/eval/c1_full_aux/pred.jsonl",
+  "config": "c1_full_aux",
+  "n": 200,
+  "metrics": {
+    "physics_valid": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 200
+    },
+    "code_parses": {
+      "mean": 0.97,
+      "ci95": [
+        0.9444444444444444,
+        0.9911504424778761
+      ],
+      "n": 200
+    },
+    "json_code_consistency": {
+      "mean": 0.7607245853603746,
+      "ci95": [
+        0.7127186970982163,
+        0.8228457631815373
+      ],
+      "n": 194
+    },
+    "cm_acc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 200
+    },
+    "material_exact": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 200
+    },
+    "density_log10_err": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 200
+    },
+    "youngs_log10_err": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 200
+    },
+    "poisson_abs_err": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 200
+    },
+    "material_key_recall": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 200
+    },
+    "geometry_acc_tol": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 200
+    },
+    "geometry_mae_unit": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 200
+    },
+    "geometry_key_recall": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 200
+    },
+    "motion_acc_tol": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 159
+    },
+    "motion_rel_err": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 159
+    },
+    "motion_key_recall": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 159
+    },
+    "gravity_log_err": {
+      "mean": null,
+      "n": 0
+    },
+    "fill_fallback": {
+      "mean": null,
+      "n": 0
+    },
+    "fill_sim_success": {
+      "mean": null,
+      "n": 0
+    },
+    "fill_iou_heldout": {
+      "mean": null,
+      "n": 0
+    },
+    "fill_wmae_heldout": {
+      "mean": null,
+      "n": 0
+    },
+    "fill_ocs": {
+      "mean": null,
+      "n": 0
+    },
+    "sim_success": {
+      "mean": 0.27,
+      "ci95": [
+        0.13953488372093023,
+        0.391304347826087
+      ],
+      "n": 200
+    },
+    "iou_observed": {
+      "mean": 0.13000382959620263,
+      "ci95": [
+        0.05993438192643341,
+        0.20529251771234103
+      ],
+      "n": 200
+    },
+    "iou_heldout": {
+      "mean": 0.10831997176851893,
+      "ci95": [
+        0.0516492551466141,
+        0.17073347651134757
+      ],
+      "n": 200
+    },
+    "wmae_heldout": {
+      "mean": 0.9203482130714669,
+      "ci95": [
+        0.8797603807609589,
+        0.9599600209741568
+      ],
+      "n": 200
+    },
+    "ocs": {
+      "mean": 0.760661578929503,
+      "ci95": [
+        0.6399737627287685,
+        0.8816397097472445
+      ],
+      "n": 200
+    },
+    "iou_heldout_ok": {
+      "mean": 0.40118508062414415,
+      "ci95": [
+        0.30356255606590127,
+        0.48243156198261655
+      ],
+      "n": 54
+    },
+    "wmae_heldout_ok": {
+      "mean": 0.7049933817461735,
+      "ci95": [
+        0.5681856185055608,
+        0.8471674750528174
+      ],
+      "n": 54
+    }
+  },
+  "by_variant": {
+    "base": {
+      "physics_valid": 1.0,
+      "code_parses": 0.9444444444444444,
+      "json_code_consistency": 0.8141498303695536,
+      "cm_acc": 1.0,
+      "material_exact": 1.0,
+      "density_log10_err": 0.0,
+      "youngs_log10_err": 0.0,
+      "poisson_abs_err": 0.0,
+      "material_key_recall": 1.0,
+      "geometry_acc_tol": 1.0,
+      "geometry_mae_unit": 0.0,
+      "geometry_key_recall": 1.0,
+      "motion_acc_tol": 1.0,
+      "motion_rel_err": 0.0,
+      "motion_key_recall": 1.0,
+      "gravity_log_err": null,
+      "fill_fallback": null,
+      "fill_sim_success": null,
+      "fill_iou_heldout": null,
+      "fill_wmae_heldout": null,
+      "fill_ocs": null,
+      "sim_success": 0.2222222222222222,
+      "iou_observed": 0.1225298459475761,
+      "iou_heldout": 0.10380270269475993,
+      "wmae_heldout": 0.9664474818300772,
+      "ocs": 0.7777988580901951,
+      "iou_heldout_ok": 0.46711216212641965,
+      "wmae_heldout_ok": 0.8490136682353469
+    },
+    "modification": {
+      "physics_valid": 1.0,
+      "code_parses": 0.9827586206896551,
+      "json_code_consistency": 0.8328938500467569,
+      "cm_acc": 1.0,
+      "material_exact": 1.0,
+      "density_log10_err": 0.0,
+      "youngs_log10_err": 0.0,
+      "poisson_abs_err": 0.0,
+      "material_key_recall": 1.0,
+      "geometry_acc_tol": 1.0,
+      "geometry_mae_unit": 0.0,
+      "geometry_key_recall": 1.0,
+      "motion_acc_tol": 1.0,
+      "motion_rel_err": 0.0,
+      "motion_key_recall": 1.0,
+      "gravity_log_err": null,
+      "fill_fallback": null,
+      "fill_sim_success": null,
+      "fill_iou_heldout": null,
+      "fill_wmae_heldout": null,
+      "fill_ocs": null,
+      "sim_success": 0.3103448275862069,
+      "iou_observed": 0.13484356738106024,
+      "iou_heldout": 0.11090633845571228,
+      "wmae_heldout": 0.9139337697224117,
+      "ocs": 0.7308371681082416,
+      "iou_heldout_ok": 0.35736486835729514,
+      "wmae_heldout_ok": 0.7226754802166602
+    },
+    "perturbation": {
+      "physics_valid": 1.0,
+      "code_parses": 0.967741935483871,
+      "json_code_consistency": 0.7188756082580422,
+      "cm_acc": 1.0,
+      "material_exact": 1.0,
+      "density_log10_err": 0.0,
+      "youngs_log10_err": 0.0,
+      "poisson_abs_err": 0.0,
+      "material_key_recall": 1.0,
+      "geometry_acc_tol": 1.0,
+      "geometry_mae_unit": 0.0,
+      "geometry_key_recall": 1.0,
+      "motion_acc_tol": 1.0,
+      "motion_rel_err": 0.0,
+      "motion_key_recall": 1.0,
+      "gravity_log_err": null,
+      "fill_fallback": null,
+      "fill_sim_success": null,
+      "fill_iou_heldout": null,
+      "fill_wmae_heldout": null,
+      "fill_ocs": null,
+      "sim_success": 0.25806451612903225,
+      "iou_observed": 0.1288250143877633,
+      "iou_heldout": 0.10776595221586126,
+      "wmae_heldout": 0.9166566878826782,
+      "ocs": 0.7721240370161216,
+      "iou_heldout_ok": 0.41759306483646236,
+      "wmae_heldout_ok": 0.6770446655453782
+    }
+  },
+  "sensitivity": {
+    "material_change_detected": 1.0,
+    "material_stable_under_perturbation": 1.0,
+    "n_changed_pairs": 15
+  }
+}

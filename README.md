@@ -11,7 +11,7 @@ Given the first 70% of a video of a 2D MPM simulation, a vision-language model i
 geometry, initial velocity, gravity) and writes a complete Taichi MPM program that reproduces the video. The program
 is then run and its rollout compared with the held-out last 30% of the video, which the model never sees.
 
-We study two questions:
+We study four questions:
 1. **Fine-tuning.** Can LoRA SFT of a small VLM (Qwen3-VL-4B) learn to infer physics from video and to write runnable
    simulation programs?
 2. **Refinement.** Can the same model improve its own program when it gets simulation feedback (error messages,
@@ -30,10 +30,15 @@ We study two questions:
 | `scripts/evaluate.py` | generation (vLLM), reference predictions (oracle, blind guess), scoring on both tracks, comparison tables |
 | `scripts/run_pod.sh` | GPU part on a cloud VM: data → train → generate → upload → stop the VM |
 | `scripts/score_all.sh` | CPU part: run every predicted program, score, write tables |
+| `scripts/make_full_records.py` | records for the full-data run (every MPMWorlds scene; same validation and test scenes as SFT-2000) |
+| `results/` | SFT results: per-config summaries and per-scene scores ([README](results/sft/README.md)), figures |
 | `agentic/loop.py` | staged agentic refinement and the equal-budget resampling control |
 | `agentic/feedback.py` | stage definitions, comparison images and text feedback, stage losses |
 | `agentic/runner.py` | sandboxed Taichi rollout of a program (frame limit, traceback, static hints) |
 | `agentic/run_pilot.sh` | the 30-scene refinement pilot on the GPU VM |
+| `agentic/results/` | refinement pilot results and per-round traces ([README](agentic/results/README.md)) |
+| `completed_agent/` | closed-loop variant with a fixed MPM solver: the model proposes a scene configuration instead of a program (Colab, [README](completed_agent/README.md)) |
+| `agent_results/` | an example run of `completed_agent/` on one scene: proposals, verifier reports, comparison images, rollout |
 | `framerate/` | frame-rate ablation (30 / 10 / 2 FPS) and the Full2FPS model: data, training, generation, scoring, results ([README](framerate/README.md)) |
 | `rl/` | ReST-EM and DPO from simulation reward on top of Full2FPS, with results ([README](rl/README.md)) |
 | `notebooks/` | dataset analysis and leakage audit (family-level overlap between scenes) |
@@ -42,7 +47,8 @@ We study two questions:
 
 We use 2000 scenes from the MPMWorlds dataset, each with a 300-frame video and the Taichi program that produced
 it. Scenes come in families (a base scene and its variants), so we split by family: 1600 / 200 / 200 scenes for
-train / validation / test.
+train / validation / test. The full-data run keeps the same validation and test scenes and trains on every other
+MPMWorlds family (9,942 scenes in total).
 
 Each training record pairs 16 frames (384 px) from the first 70% of the video (frames 1–210) with a prompt, and the
 target is a `<physics>` JSON block followed by a complete Taichi program. Configs differ only in what the prompt gives:
@@ -69,7 +75,11 @@ them) and DPO on simulator-ranked pairs. Reward: 0 (no code), 0.1 (no video), or
 **Agentic refinement** (`agentic/loop.py`). Starting from the best of 8 samples, the SFT model rewrites its own
 program from simulation feedback in stages (executable → geometry → motion → force); a verifier keeps a rewrite only
 if it fits the observed frames better. Control: equal-budget resampling without feedback.
-**Agentic loop execution** (`MPM_Worlds_Colab_Source`)  A fixed Taichi material point method (MPM) solver executes that configuration, and a verifier compares the resulting frames with the observations. The agent uses the feedback to request another scene proposal and retains the best executable candidate.
+
+**Closed-loop scene fitting** (`completed_agent/`). Instead of writing a program, Qwen3-VL proposes a scene
+configuration; a fixed Taichi MPM solver executes it, and a verifier compares the resulting frames with the
+observations. The agent uses the feedback to request another proposal and keeps the best executable candidate.
+An example run is in `agent_results/`.
 
 
 ## Evaluation
@@ -84,6 +94,36 @@ if it fits the observed frames better. Control: equal-budget resampling without 
 
 References: **blind guess** (train-set mode, lower bound) and **oracle** (ground-truth program, upper bound).
 
+## Results
+
+**SFT** (200 test scenes; full table with 95% CIs in [results/sft/README.md](results/sft/README.md)):
+
+| model | geometry MAE ↓ | velocity rel. err ↓ | gravity log err ↓ | fill IoU ↑ | program runs ↑ | IoU (held-out) ↑ |
+|---|---|---|---|---|---|---|
+| blind guess | 0.173 | 0.519 | 0.258 | 0.037 | 0.000 | 0.000 |
+| C1 (all physics given) | given | given | given | – | 0.270 | 0.108 |
+| C4 | 0.075 | 0.608 | 0.384 | 0.632 | 0.210 | 0.038 |
+| C4 + scaffold | 0.099 | 0.612 | 0.348 | 0.583 | 0.280 | 0.056 |
+| **C4 + scaffold, full data** | **0.060** | **0.416** | 0.341 | **0.697** | **0.715** | **0.330** |
+| oracle | 0 | 0 | 0 | 0.749 | 0.955 | 0.866 |
+
+- Geometry is learned from video with both datasets; velocity beats the blind guess only with full data; gravity
+  never does.
+- With 1,600 scenes, writing the program is the bottleneck: the inferred values give IoU 0.58 in the ground-truth
+  program, but the model's own program runs only 28% of the time. Even C1, with every physical value given, runs
+  27% of the time. Training on all 9,942 scenes raises it to 72% and held-out IoU from 0.056 to 0.330.
+
+**Refinement** (30-scene pilot from best-of-8; [agentic/results/README.md](agentic/results/README.md)): held-out IoU
+0.145 → **0.162** with feedback, but **0.231** with equal-budget resampling. A 4B SFT model does not use simulation
+feedback better than drawing more samples.
+
+![Case study, scene 398](results/figures/fig_case_study_398.png)
+
+*Scene 398: all eight SFT samples crash; refinement makes a program run but builds the wrong scene; same-budget
+resampling and the full-data model recover the layout. Red frames are held out.*
+
+Frame-rate and RL results: [framerate/README.md](framerate/README.md), [rl/README.md](rl/README.md).
+
 ## How to run
 
 Requirements: ms-swift, vLLM, taichi 1.7.4, ffmpeg.
@@ -97,6 +137,10 @@ bash scripts/run_pod.sh c4_no_state
 
 # 3. run the programs and score
 PYTHON=.venv-eval/bin/python bash scripts/score_all.sh
+
+# 3b. full-data run: records for every scene (same val/test), then the c4_scaffold data; train and score as above
+python scripts/make_full_records.py --archive-root data/sft_full_raw --out data/sft_full_src
+python scripts/build_sft_data.py --data-root data/sft_full_src --out data/sft_full --configs c4_scaffold --no-controls
 
 # 4. agentic refinement, then score
 bash agentic/run_pilot.sh

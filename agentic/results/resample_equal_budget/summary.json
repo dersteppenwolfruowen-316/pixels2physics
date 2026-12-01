@@ -1,0 +1,308 @@
+{
+  "pred": "runs/agentic/pilot_resample/pred.jsonl",
+  "config": "c4_no_state",
+  "n": 30,
+  "metrics": {
+    "physics_valid": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 30
+    },
+    "code_parses": {
+      "mean": 0.9666666666666667,
+      "ci95": [
+        0.896551724137931,
+        1.0
+      ],
+      "n": 30
+    },
+    "json_code_consistency": {
+      "mean": 0.8327561406197205,
+      "ci95": [
+        0.7686003725584168,
+        0.8983298589686458
+      ],
+      "n": 29
+    },
+    "cm_acc": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 30
+    },
+    "material_exact": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 30
+    },
+    "density_log10_err": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 30
+    },
+    "youngs_log10_err": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 30
+    },
+    "poisson_abs_err": {
+      "mean": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "n": 30
+    },
+    "material_key_recall": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 30
+    },
+    "geometry_acc_tol": {
+      "mean": 0.23033068783068786,
+      "ci95": [
+        0.16142376142376144,
+        0.30546594982078856
+      ],
+      "n": 30
+    },
+    "geometry_mae_unit": {
+      "mean": 0.1062064537037037,
+      "ci95": [
+        0.08783417562724015,
+        0.12677818576388886
+      ],
+      "n": 30
+    },
+    "geometry_key_recall": {
+      "mean": 0.9962962962962963,
+      "ci95": [
+        0.9888888888888889,
+        1.0
+      ],
+      "n": 30
+    },
+    "motion_acc_tol": {
+      "mean": 0.25144927536231887,
+      "ci95": [
+        0.0753623188405797,
+        0.4368055555555556
+      ],
+      "n": 23
+    },
+    "motion_rel_err": {
+      "mean": 0.6324072623483451,
+      "ci95": [
+        0.4857083555978821,
+        0.7768146813604774
+      ],
+      "n": 23
+    },
+    "motion_key_recall": {
+      "mean": 1.0,
+      "ci95": [
+        1.0,
+        1.0
+      ],
+      "n": 23
+    },
+    "gravity_log_err": {
+      "mean": 0.23028283396262167,
+      "ci95": [
+        0.07080186254946393,
+        0.3977766083461333
+      ],
+      "n": 30
+    },
+    "fill_fallback": {
+      "mean": null,
+      "n": 0
+    },
+    "fill_sim_success": {
+      "mean": null,
+      "n": 0
+    },
+    "fill_iou_heldout": {
+      "mean": null,
+      "n": 0
+    },
+    "fill_wmae_heldout": {
+      "mean": null,
+      "n": 0
+    },
+    "fill_ocs": {
+      "mean": null,
+      "n": 0
+    },
+    "sim_success": {
+      "mean": 0.6666666666666666,
+      "ci95": [
+        0.4838709677419355,
+        0.8275862068965517
+      ],
+      "n": 30
+    },
+    "iou_observed": {
+      "mean": 0.24677680986780637,
+      "ci95": [
+        0.16403016770766932,
+        0.33618777621957935
+      ],
+      "n": 30
+    },
+    "iou_heldout": {
+      "mean": 0.23121350275351027,
+      "ci95": [
+        0.14231573972995162,
+        0.31830811009114945
+      ],
+      "n": 30
+    },
+    "wmae_heldout": {
+      "mean": 0.8621361340916707,
+      "ci95": [
+        0.7683215624283196,
+        0.9338366254734328
+      ],
+      "n": 30
+    },
+    "ocs": {
+      "mean": 0.36183289597436263,
+      "ci95": [
+        0.19410538008271808,
+        0.5523449434664677
+      ],
+      "n": 30
+    },
+    "iou_heldout_ok": {
+      "mean": 0.3468202541302654,
+      "ci95": [
+        0.24349677069937486,
+        0.4738033535098513
+      ],
+      "n": 20
+    },
+    "wmae_heldout_ok": {
+      "mean": 0.7932042011375058,
+      "ci95": [
+        0.6522073902643438,
+        0.8952871822705649
+      ],
+      "n": 20
+    }
+  },
+  "by_variant": {
+    "base": {
+      "physics_valid": 1.0,
+      "code_parses": 1.0,
+      "json_code_consistency": 0.7958785853522695,
+      "cm_acc": 1.0,
+      "material_exact": 1.0,
+      "density_log10_err": 0.0,
+      "youngs_log10_err": 0.0,
+      "poisson_abs_err": 0.0,
+      "material_key_recall": 1.0,
+      "geometry_acc_tol": 0.2676767676767677,
+      "geometry_mae_unit": 0.11961111111111111,
+      "geometry_key_recall": 1.0,
+      "motion_acc_tol": 0.0,
+      "motion_rel_err": 1.0,
+      "motion_key_recall": 1.0,
+      "gravity_log_err": 0.0,
+      "fill_fallback": null,
+      "fill_sim_success": null,
+      "fill_iou_heldout": null,
+      "fill_wmae_heldout": null,
+      "fill_ocs": null,
+      "sim_success": 0.6666666666666666,
+      "iou_observed": 0.29356065616412874,
+      "iou_heldout": 0.31810656114011304,
+      "wmae_heldout": 0.8459936310036893,
+      "ocs": 0.3335571791841267,
+      "iou_heldout_ok": 0.47715984171016956,
+      "wmae_heldout_ok": 0.7689904465055339
+    },
+    "modification": {
+      "physics_valid": 1.0,
+      "code_parses": 1.0,
+      "json_code_consistency": 0.87455455981138,
+      "cm_acc": 1.0,
+      "material_exact": 1.0,
+      "density_log10_err": 0.0,
+      "youngs_log10_err": 0.0,
+      "poisson_abs_err": 0.0,
+      "material_key_recall": 1.0,
+      "geometry_acc_tol": 0.2567099567099567,
+      "geometry_mae_unit": 0.10545035052910054,
+      "geometry_key_recall": 1.0,
+      "motion_acc_tol": 0.1845238095238095,
+      "motion_rel_err": 0.6696779849358497,
+      "motion_key_recall": 1.0,
+      "gravity_log_err": 0.21919269917398998,
+      "fill_fallback": null,
+      "fill_sim_success": null,
+      "fill_iou_heldout": null,
+      "fill_wmae_heldout": null,
+      "fill_ocs": null,
+      "sim_success": 0.7777777777777778,
+      "iou_observed": 0.23830109320065976,
+      "iou_heldout": 0.21110460633039776,
+      "wmae_heldout": 0.8151346120127344,
+      "ocs": 0.2696296659672004,
+      "iou_heldout_ok": 0.27142020813908285,
+      "wmae_heldout_ok": 0.7623159297306586
+    },
+    "perturbation": {
+      "physics_valid": 1.0,
+      "code_parses": 0.8888888888888888,
+      "json_code_consistency": 0.7525387806637807,
+      "cm_acc": 1.0,
+      "material_exact": 1.0,
+      "density_log10_err": 0.0,
+      "youngs_log10_err": 0.0,
+      "poisson_abs_err": 0.0,
+      "material_key_recall": 1.0,
+      "geometry_acc_tol": 0.16512345679012347,
+      "geometry_mae_unit": 0.1032504409171076,
+      "geometry_key_recall": 0.9876543209876544,
+      "motion_acc_tol": 0.39999999999999997,
+      "motion_rel_err": 0.5212344056137546,
+      "motion_key_recall": 1.0,
+      "gravity_log_err": 0.32922404819409223,
+      "fill_fallback": null,
+      "fill_sim_success": null,
+      "fill_iou_heldout": null,
+      "fill_wmae_heldout": null,
+      "fill_ocs": null,
+      "sim_success": 0.4444444444444444,
+      "iou_observed": 0.2481336277699922,
+      "iou_heldout": 0.24246694280420109,
+      "wmae_heldout": 0.961520012612203,
+      "ocs": 0.5556645949187656,
+      "iou_heldout_ok": 0.5455506213094524,
+      "wmae_heldout_ok": 0.9134200283774566
+    }
+  },
+  "sensitivity": {
+    "material_change_detected": null,
+    "material_stable_under_perturbation": 1.0,
+    "n_changed_pairs": 0
+  }
+}
