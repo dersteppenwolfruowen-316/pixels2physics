@@ -32,6 +32,7 @@ We study four questions:
 | `scripts/score_all.sh` | CPU part: run every predicted program, score, write tables |
 | `scripts/make_full_records.py` | records for the full-data run (every MPMWorlds scene; same validation and test scenes as SFT-2000) |
 | `results/` | SFT results: per-config summaries and per-scene scores ([README](results/sft/README.md)), figures |
+| `api_agentic/` | pure Qwen3-VL-Plus API parameter refinement with a fixed MPM solver, separate from SFT-based program refinement |
 | `agentic/loop.py` | staged agentic refinement and the equal-budget resampling control |
 | `agentic/feedback.py` | stage definitions, comparison images and text feedback, stage losses |
 | `agentic/runner.py` | sandboxed Taichi rollout of a program (frame limit, traceback, static hints) |
@@ -75,6 +76,8 @@ them) and DPO on simulator-ranked pairs. Reward: 0 (no code), 0.1 (no video), or
 **Agentic refinement** (`agentic/loop.py`). Starting from the best of 8 samples, the SFT model rewrites its own
 program from simulation feedback in stages (executable → geometry → motion → force); a verifier keeps a rewrite only
 if it fits the observed frames better. Control: equal-budget resampling without feedback.
+
+**Pure API agentic iteration** (`api_agentic/`). An off-the-shelf Qwen3-VL-Plus API model iteratively proposes scene-parameter updates inside a fixed Taichi MPM solver across scene, motion, contact, and dynamics stages. This baseline uses neither SFT weights nor SFT-generated programs; unlike `agentic/loop.py`, it does not rewrite the solver kernel.
 
 **Closed-loop scene fitting** (`completed_agent/`). Instead of writing a program, Qwen3-VL proposes a scene
 configuration; a fixed Taichi MPM solver executes it, and a verifier compares the resulting frames with the
@@ -121,6 +124,8 @@ feedback better than drawing more samples.
 
 *Scene 398: all eight SFT samples crash; refinement makes a program run but builds the wrong scene; same-budget
 resampling and the full-data model recover the layout. Red frames are held out.*
+
+**Pure API agentic iteration** (6 scenes): all six final configurations produced 300-frame rollouts; mean occupancy IoU was **0.4985** on the observed prefix and **0.4949** on the held-out suffix. This small experiment is not directly comparable to the 200-scene SFT results, and three scenes were inspected in earlier pilots.
 
 Frame-rate and RL results: [framerate/README.md](framerate/README.md), [rl/README.md](rl/README.md).
 
